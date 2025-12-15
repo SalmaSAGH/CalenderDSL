@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ecore:EPackage xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xmlns:ecore="http://www.eclipse.org/emf/2002/Ecore" name="calendarDSL" nsURI="http://www.example.org/calendar/CalendarDSL"
+    nsPrefix="calendarDSL">
+  <eClassifiers xsi:type="ecore:EClass" name="CalendarModel">
+    <eStructuralFeatures xsi:type="ecore:EReference" name="elements" upperBound="-1"
+        eType="#//Element" containment="true"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="Element">
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="name" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="Calendar" eSuperTypes="#//Element">
+    <eStructuralFeatures xsi:type="ecore:EReference" name="events" upperBound="-1"
+        eType="#//Event" containment="true"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="Event">
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="name" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="startDate" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EDate"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="endDate" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EDate"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="location" eType="#//Location"
+        containment="true"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="organizer" eType="#//Participant"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="categories" unique="false"
+        upperBound="-1" eType="#//Category"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="participants" unique="false"
+        upperBound="-1" eType="#//Participant"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="recurrence" eType="#//RecurrenceRule"
+        containment="true"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="reminders" upperBound="-1"
+        eType="#//Reminder" containment="true"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="Category" eSuperTypes="#//Element"/>
+  <eClassifiers xsi:type="ecore:EClass" name="Participant" eSuperTypes="#//Element">
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="email" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="Location">
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="name" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="address" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="RecurrenceRule">
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="frequency" eType="#//RecurrenceFrequency"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="until" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EDate"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="Reminder">
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="minutesBefore" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EInt"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EEnum" name="RecurrenceFrequency">
+    <eLiterals name="DAILY" literal="daily"/>
+    <eLiterals name="WEEKLY" value="1" literal="weekly"/>
+    <eLiterals name="MONTHLY" value="2" literal="monthly"/>
+  </eClassifiers>
+</ecore:EPackage>
